@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Physiosingh | Dr. GURMEET SINGH - Physiotherapist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= BASE ================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f0f9ff;
+  color: #0f172a;
+}
+
+/* ================= HEADER ================= */
+header {
+  background: linear-gradient(135deg, #202122, #0df261);
+  color: white;
+  padding: 70px 20px 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  top: -120px;
+  right: -120px;
+}
+.logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.hero-title { font-size: clamp(28px,5vw,42px); font-weight:700; }
+.hero-sub { font-size:20px; margin-top:6px; }
+.hero-text { max-width:900px; margin:18px auto 0; }
+
+.typing {
+  display:inline-block;
+  border-right:.15em solid white;
+  white-space:nowrap;
+  overflow:hidden;
+  animation:typing 4s steps(60,end), blink .75s step-end infinite;
+}
+
+button {
+  margin-top:30px;
+  background:linear-gradient(135deg,#bbf7d0,#e0f2fe);
+  color:#064e3b;
+  border:1px solid #a7f3d0;
+  padding:16px 36px;
+  border-radius:50px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover { transform: scale(1.05); }
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  font-size: 34px;
+  color: #0369a1;
+  margin-bottom: 40px;
+}
+
+/* ================= GRID & CARDS ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 28px;
+}
+.card {
+  background: linear-gradient(135deg,#fff,#e0f2fe);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: .35s;
+}
+.card:hover {
+  background: linear-gradient(135deg,#e0f2fe,#dcfce7);
+  transform: translateY(-10px);
+}
+
+/* ================= PRICING ================= */
+.old-price { text-decoration: line-through; color:#94a3b8; }
+.free { font-size:34px; font-weight:800; color:#16a34a; }
+.price { font-size:32px; font-weight:800; color:#0ea5e9; }
+.badge {
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 14px;
+  background:#dcfce7;
+  color:#166534;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* ================= TESTIMONIALS (FIXED UX) ================= */
+.testimonial-wrapper {
+  overflow: hidden;
+  padding-bottom: 40px;
+}
+.testimonial-track {
+  display: flex;
+  gap: 26px;
+  width: max-content;
+  animation: scrollTestimonials 22s linear infinite;
+}
+.testimonial-card {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg,#ffffff,#eef9ff);
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stars {
+  color: #facc15;
+  font-size: 18px;
+}
+.rating-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+.review-text {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.author {
+  font-weight: 600;
+  color: #0369a1;
+}
+
+/* ================= CONTACT ================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 24px;
+}
+.contact-box {
+  background: linear-gradient(135deg,#ecfeff,#dcfce7);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.contact-box strong { color:#0369a1; }
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg,#0f172a,#022c22);
+  color: #e5f7f0;
+  text-align: center;
+  padding: 60px 20px;
+}
+.footer-links a {
+  color: #86efac;
+  margin: 0 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.footer-links a:hover { text-decoration: underline; }
+
+/* ================= ANIMATIONS ================= */
+@keyframes typing { from{width:0} to{width:100%} }
+@keyframes blink { 50%{border-color:transparent} }
+@keyframes scrollTestimonials {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px){
+  .typing { animation:none; border:none; white-space:normal; }
+  .testimonial-card { width:260px; height:280px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://static.vecteezy.com/system/resources/previews/012/185/873/large_2x/physical-therapy-logo-design-concept-free-vector.jpg" class="logo" alt="Clinic Logo">
+  <h1 class="hero-title"> Physiotherapy Clinic</h1>
+  <div class="hero-sub">Dr.GURMEET SINGH, BPT , MPT SPORTS</div>
+  <p class="hero-text">
+    <span class="typing">Expert Physiotherapy Care | On-Duty Recovery & Rehabilitation Specialists</span>
+  </p>
+   <p class="hero-text">
+    <span class="typing">HOME VISIT AVAILABLE | BY SPECIALISED PHYSIOTHERAPIST</span>
+  </p>
+  <a href="https://wa.me/917535923234?text=Hello%20sir,%20I%20want%20to%20book%20an%20appointment%20with%20Dr.%20GURMEET%20SINGH%20(PT)." target="_blank">
+    <button>💬 Book Appointment on WhatsApp</button>
+  </a>
+</header>
+
+<main>
+
+<!-- SERVICES -->
+<section>
+<h2>Our Services</h2>
+<div class="grid">
+  <div class="card">LBA</div>
+  <div class="card">SCAIATICA</div>
+  <div class="card">OSTEOARTHRITIS</div>
+  <div class="card">PARALYSIS STROKE</div>
+  <div class="card">CEREBRAL PALSY</div>
+  <div class="card">POST ON REHAB</div>
+  <div class="card">FROZEN SHOULDER</div>
+  <div class="card">CERVICAL SPONDYLITIS</div>
+  <div class="card">PARKINSON DISEASES</div>
+  <div class="card">LOW BACK PAIN</div>
+  <div class="card">SHOULDER PAIN </div>
+  <div class="card">Orthopedic Rehabilitation</div>
+  <div class="card">Sports Injury Recovery</div>
+  <div class="card">Post-Surgery Physiotherapy</div>
+  <div class="card">Neuro Physiotherapy</div>
+  <div class="card">Home Visit Therapy</div>
+  <div class="card">Cupping Therapy</div>
+  <div class="card">Manual Therapy & Mobilization</div>
+  <div class="card">Electrotherapy (IFT, TENS, Ultrasound)</div>
+  <div class="card">Spine & Posture Correction</div>
+  <div class="card">Pediatric Physiotherapy</div>
+  <div class="card">Geriatric Balance Training</div>
+  <div class="card">Women’s Health Physiotherapy</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section>
+<h2>Pricing</h2>
+<div class="grid">
+  <div class="card"><h3>Consultation Fee</h3><div class="price">₹300</div></div>
+  <div class="card"><h3>Single Session</h3><div class="price">₹600</div><div 
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+<h2>What Our Patients Say</h2>
+<div class="testimonial-wrapper">
+<div class="testimonial-track">
+
+  <div class="testimonial-card">
+    <div class="rating"><div class="stars">★★★★☆</div><div class="rating-text">4.5 / 5</div></div>
+    <div class="review-text">Constant pain and limited movement improved from the very first day.</div>
+    <div class="author">– Harsh sharma</div>
+  </div>
+
+  <div class="testimonial-card">
+    <div class="rating"><div class="stars">★★★★★</div><div class="rating-text">5.0 / 5</div></div>
+    <div class="review-text">Amazing experience! The pain disturbing my routine is almost gone.</div>
+    <div class="author">– Supreet Singh </div>
+  </div>
+
+  <div class="testimonial-card">
+    <div class="rating"><div class="stars">★★★★★</div><div class="rating-text">5.0 / 5</div></div>
+    <div class="review-text">Remarkable relief after a few sessions. Very professional care.</div>
+    <div class="author">– Shweta tomar</div>
+  </div>
+
+  <div class="testimonial-card">
+    <div class="rating"><div class="stars">★★★★☆</div><div class="rating-text">4.5 / 5</div></div>
+    <div class="review-text">Didn’t expect such quick relief. Mobility improved a lot.</div>
+    <div class="author">– Sultani devi</div>
+  </div>
+
+  <div class="testimonial-card">
+    <div class="rating"><div class="stars">★★★★★</div><div class="rating-text">5.0 / 5</div></div>
+    <div class="review-text">Very satisfied with the results. Exercises helped greatly.</div>
+    <div class="author">– Amay negi</div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section>
+<h2>Contact</h2>
+<div class="contact-grid">
+  <div class="contact-box"><strong>📍 Address</strong><br>VIKASNAGAR, DEHRADUN</div>
+ <div class="contact-box">
+    <strong>📞 Phone</strong><br><br><a href="tel:+917535923234">+91 7535923234</a>
+  </div>
+  <div class="contact-box">
+  <strong>✉️ Email</strong><br>
+  <a href="mailto:Physiosingh.1999@gmail.com"
+     style="color:#0369a1; font-weight:600; text-decoration:none;">
+    Physiosingh.1999@gmail.com
+  </a>
+</div>
+  <div class="contact-box"><strong>⏰ Timings</strong><br>Mon–Sat, 11 AM – 9 PM</div>
+</div>
+</section>
+</main>
+
+<footer>
+  <p><strong>Follow us on Instagram</strong></p>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/PHYSIO_THE_MEET?utm_source=pwa_homescreen&__pwa=1" target="_blank">@PHYSIO_THE_MEET</a>
+    <a href="https://www.instagram.com/dr.singh.13/" target="_blank">@dr.Singh.13</a>
+  </div>
+  <p style="margin-top:20px;">© 2026 Physiosingh Physiotherapy Clinic. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
